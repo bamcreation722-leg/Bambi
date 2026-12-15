@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="uTF-8">
+    <meta name="viewprot" content="width=device-width initial-scale 1.0">
+    <title>Complete Html Form Demonstration</title>
+
+    <!--Internal CSS starts here-->
+    <style>
+        /* General page styling */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: aliceblue;
+            color: #1e293b;
+            margin: 0;
+            padding: 30px 15px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background-color: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #1d4ed8;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #64748b;
+        }
+
+        /* Form section styling */
+
+        fieldset {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        legend {
+            font-size: 19px;
+            font-weight: bold;
+            color: #1d4ed8;
+            padding: 0 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6 px;
+            min-width: 0;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .required {
+            color: red;
+        }
+
+        /* Input, select and textarea styling */
+        input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"])
+        :not([type="hidden"]):not([image]),
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+            background-color: #fff;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 8px 0;
+        }
+
+        input[type="color"] {
+            width: 65px;
+            height:  42px;
+            cursor: pointer;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: #2563eb;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid #93c5fd;
+            border-color: #2563eb;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+            margin-top: 5px;
+        }
+
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            accent-color: #2563eb;
+            width: 16px;
+            height: 16px;
+        }
+
+        small,
+        .help-text {
+            color: #64748b;
+            font-size: 12px
+        }
+
+        /*Buttons*/
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            border: none;
+            border-radius: 6px;
+            padding: 13px 25px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .reset-btn {
+            background-color: #e2e8f0;
+            color: #1e293b;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        /*Responsivness layout for mobile screens*/
+        @media (max-width: 650px) {
+            .container{
+                padding: 20px 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            fieldset {
+                padding: 15px;
+            }
+        }
+       
+    </style>
+     <!--Internal CSS ends here-->
+    </head>
+
+    <body>
+
+        <div class="container">
+            <header>
+                <h1>Student Registration Form</h1>
+                <p>Complete HTML5 Form Inputs Demonstration</p>
+                <p>Fields marked with <span class="required">*</span> are required.</p>
+            </header>
+
+            <!--The main HTML form starts here-->
+
+            <form action="#" method="post" enctype="multipart/form-data">
+
+            <!-- Hidden Inputs: not visible to the user -->    
+            <input type="hidden" name="form_id" value="student-registration">
+            
+            <!--Section 1: Personal Information -->
+              <fieldset>
+                <legend >1. Personal Information</legend>
+                <div class="form-grid">
+
+                <div class="form-group">
+                 <label for="firstName">
+                    First Name <span class="required">*</span>
+                 </label>
+                 <input type="text" id="firstName" name="firstName"
+                 placeholder="Enter first name"
+                 autocomplete="given-name" required>
+                </div>
+
+                <div class="form-group">
+                <label for="lastname">
+                    Last Name <span   class="required">*</span>
+                </label>
+                <input type="text" id="lastname" name="lastname"
+                 placeholder="Enter Last Name"
+                  autocomplete="family-name" required>
+                </div>
+
+                <div class="form-group">
+                <label for="fathername"> Father's Name</label>
+                <input type="text" id="fathername" name="fathername" placeholder="Enter father's name">
+                </div>
+
+                <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob">
+                </div>
+
+                <div class="form-group">
+                <label for="email">Email Address<span  class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="student@example.com" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                <label for="password">Password<span  class="required">*</span></label>
+                <input type="password" id="password" name="password" placeholder="Minimum 8 characters" minlength="8" autocomplete="new-password">
+                 </div>
+
+                 <div class="form-group">
+                <label for="website">Personal website</label>
+                <input type="url" id="website" name="website"
+                placeholder="https://example.com">
+                </div>
+
+                <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="e.g. 03001234567">
+                </div>
+
+                <div class="form-group">
+                <label for="search">Search Your Interests</label>
+                <input type="search" id="search" name="search" placeholder="Search Here...">
+                 </div>
+
+                 <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" min="10" max="100" step="1" placeholder="Enter your age">
+                 </div>
+
+                 <div class="form-group">
+                <label for="gender">Gender</label>
+                <Select id="gender" name="gender">
+                    <option value="">--Select Gender--</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                    <option value="prefer-not-to-say">Prefer not to say</option>
+                </Select>
+                 </div>
+
+                 <div class="form-group">
+                <label for="profilecolor">Favorite color</label>
+                <input type="color" id="profilecolor" name="profilecolor" value="#2563eb">
+                </div>
+
+            </div>
+            </fieldset>
+
+            <!--SECTION 2: Address-->
+
+            <fieldset>
+                <legend>2. Address Information</legend>
+
+            <div class="form-grid">
+                <div class="form-group full-width">
+                   <label for="address">Complete Address</label>
+                   <textarea id="address" name="address"
+                   placeholder="House number , street , area ..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city"
+                    placeholder="Enter your City"
+                    autocomplete="address-level2">
+                </div>
+
+                <div class="form-group">
+                </select>
+                    <label for="province">Province</label>
+                <select id="province" name="province">
+                    <option value="">--Select Province--</option>
+                    <option value="punjab">Punjab</option>
+                    <option value="sindh">Sindh</option>
+                    <option value="kpk">Kyber pakhtunkhwa</option>
+                    <option value="balochistan">Balochistan</option>
+                    <option value="gilgit-baltistan">Gilgit-baltistan</option>
+                    <option value="ajk">Azad Jammu and Kashmir</option>
+                    <option value="islamabad">Islamabad Capital</option>
+                </select>
+                </div>
+
+                <div class="form-group">
+                 <label for="postalCode">Postal Code</label>
+                <input type="text" id="postalCode" name="postalCode" placeholder="Enter postal code" autocomplete="postal-code">
+                </div>
+
+                <div class="form-grid">
+                    <label for="country">Country</label>
+                    
+                    <input type="text" id="country" name="country"
+                    value="Pakistan" autocomplete="country-name">
+                </div>
+            </div>
+
+            </fieldset>
+
+            <!--Section 3: Radio Buttons-->
+            <fieldset>
+                <legend>3. Preffered Learning Mode (Radio Buttons)</legend>
+
+                <p>Choose one learning mode:</p>
+                <div class="options">
+                    <label>
+                        <input type="radio" name="learningMode"
+                        value="onsite" required>
+                     On-campus
+                    </label>
+                    <label>
+                        <input type="radio" name="learningMode"
+                        value="online" >
+                        Online
+                    </label>
+                    <label>
+                        <input type="radio" name="learningMode"
+                        value="hybird" >
+                    Hybird
+                    </label>                 
+                </div>
+            </fieldset>
+
+            <!--Section 4: Checkboxes -->
+            <fieldset>
+                <legend>4. Skills and Interests (Checkboxes)</legend>
+
+                <p>Select all the skills you are interested in:</p>
+
+                <div class="options">
+                    <label>
+                        <input type="checkbox" name="skills[]" value="html">
+                        HTML
+                    </label>
+                    <label>
+                        <input type="checkbox" name="skills[]" value="css">
+                        CSS
+                    </label>
+                    <label>
+                        <input type="checkbox" name="skills[]" value="javascript">
+                        Javascript
+                    </label>
+                    <label>
+                        <input type="checkbox" name="skills[]" value="php">
+                        PHP
+                    </label>
+                    <label>
+                        <input type="checkbox" name="skills[]" value="python">
+                        Python
+                    </label>
+                    <label>
+                        <input type="checkbox" name="skills[]" value="database">
+                        Database
+                    </label>
+                </div>
+            </fieldset>
+            <!-- Section 5: Education -->
+             <fieldset>
+                <legend>5.Education Information</legend>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="qualification">Highest Qualification</label>
+                        <select>
+                    <option value="">--Select Qualification--</option>
+                    <option value="metric">Metric</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="bachelors">Bachelors</option>
+                    <option value="masters">Masters</option>
+                    <option value="phd">PhD</option>
+                    <option value="other">Other</option>
+                </select>
+                    </div>
+                    
+                    <div class="form-group">
+                      <label for="institute"> Last Institute Attended</label>
+                      <input type="text" id="institute" name="institute"
+                      placeholder="School, college or university">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passingYear">Passing Year</label>
+                        <input type="text" id="passingYear" name="passingYear"
+                        min="1950" max="2100" step="1"
+                        placeholder="e.g. 2025">
+                    </div>
+                    <div class="form-group">
+                        <label for="marks">Marks Percentage</label>                         
+                        <input type="number" id="marks" name="marks"                               
+                         min="0" max="100" step="0.01"                               
+                         placeholder="e.g. 85.50"> 
+                    </div>    
+                </div>
+             </fieldset>
+
+             <!--Section 6: Date and time inputs-->
+             <fieldset>
+                <legend>6. Date and Time Inputs</legend>
+                <div class="form-grid">
+                    <div class="form-group">
+                         <label for="appointmentDate">Appointment Date</label>                        
+                          <input type="date" id="appointmentDate"                           
+                          name="appointmentDate"> 
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appointmentTime">Preferred Time</label>                         
+                        <input type="time" id="appointmentTime"                               
+                         name="appointmentTime"> 
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appointementDateTime">Date and Time</label>
+                        <input type="datetime-local" id="appointmentDateTime"                               
+                         name="appointmentDateTime"> 
+                    </div>
+
+                    <div class="form-group">
+                         <label for="birthMonth">Birth Month</label>                         
+                         <input type="month" id="birthMonth" name="birthMonth"> 
+                    </div>
+ 
+                    <div class="form-group">
+                         <label for="trainingWeek">Preferred Training Week</label>                         
+                         <input type="week" id="trainingWeek" name="trainingWeek"> 
+                    </div>
+                </div>
+             </fieldset>
+
+              <!-- SECTION 7: Range Input --> 
+               <fieldset>
+                <legend>7. Range Input</legend>
+                <div class="form-group">                     
+                    <label for="experience">Rate Your Computer Skills (0–10)</label>                      
+                    <input type="range" id="experience" name="experience"                            
+                    min="0" max="10" step="1" value="5"                            
+                    oninput="document.getElementById('rangeValue').value = this.value">                      
+                <p>Selected level: <output id="rangeValue">5</output> / 10</p>                 
+            </div> 
+               </fieldset>
+
+                <!-- SECTION 8: Datalist --> 
+              
+                <fieldset>
+                    <legend>8. Datalist (Autocomplete Suggestions)</legend>
+                      <div class="form-group">                     
+                        <label for="course">Choose or type a course</label>                      
+                        <input type="text" id="course" name="course"                            
+                        list="courseOptions"                            
+                        placeholder="Start typing a course name">                      
+                        <datalist id="courseOptions">                         
+                            <option value="Web Designing">                         
+                            <option value="Web Development">                         
+                            <option value="Graphic Designing">                         
+                            <option value="Digital Marketing">                         
+                            <option value="Python Programming">                         
+                        <option value="Mobile App Development">                     
+                        </datalist>
+                        <small>Start typing to see suggestions.
+                         You may also enter a value that is not listed.</small> 
+                      </div>                        
+                </fieldset>
+
+                 <!-- SECTION 9: File Upload --> 
+                <fieldset>
+                    <legend>9.File Upload Inputs</legend>
+                    <div class="form-grid">
+                        <div class="form-group">
+                          <label for="profilePhoto">Upload Profile Photo</label>                         
+                          <input type="file" id="profilePhoto" name="profilePhoto" accept="image/*"> 
+                        </div>
+                    
+                    <div class="form-group">
+                        <label for="documents">Upload Educational Documents</label>                        
+                        <input type="file" id="documents" name="documents[]"                               
+                         accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" multiple>                         
+                        <small>You may select multiple files.</small> 
+                    </div>
+                    <div class="form-group">
+                         <label for="resume">Upload Resume (PDF)</label>                         
+                         <input type="file" id="resume" name="resume" accept=".pdf"> 
+                    </div>
+                     <div class="form-group">                         
+                        <label for="audio">Upload Audio (Optional)</label>                         
+                        <input type="file" id="audio" name="audio"  accept="audio/*">                     
+                    </div> 
+                    </div>
+                </fieldset>
+                 <!-- SECTION 10: Textarea --> 
+                <fieldset>
+                    <legend>10. Additional Information</legend>
+                     <div class="form-grid">                      
+                        <div class="form-group full-width">                         
+                        <label for="about">Tell Us About Yourself</label>                         
+                        <textarea id="about" name="about"rows="5" maxlength="1000"                                   
+                        placeholder="Write a short introduction..."></textarea>                         
+                        <small>Maximum 1000 characters.</small> 
+
+                         <div class="form-group full-width">                         
+                        <label for="comments">Additional Comments</label>                         
+                        <textarea id="comments" name="comments" placeholder="Enter your comments..."></textarea>                     
+                        </div>                  
+                    </div> 
+                </fieldset>
+
+                <!--Section 11: Terms and Conditions-->
+                <fieldset>
+                    <legend>11. Confirmation and Consent</legend>
+                     <div class="options">                     
+                        <label> <input type="checkbox" name="terms" value="accepted" required> I agree to the terms and conditions.                         
+                        <span class="required">*</span>                     
+                    </label> 
+
+                    <label>                         
+                        <input type="checkbox" name="newsletter" value="yes"> I would like to receive course updates.  
+                    </label> 
+               
+                    </div>
+                </fieldset>
+                <!--Section 12: Form Buttons-->
+                <div class="button-group">
+                <button type="submit" class="submit-btn">
+                     Submit Registration
+                </button>
+
+                <button type="reset" class="reset-btn">
+                    Reset Form
+                </button>
+
+                <button type="button" onclick="alert('This is a normal button!')">
+                    Test Button
+                </button>
+                </div>
+            </form>
+
+            <footer>
+                <p>HTML5 Form Demonstration | Web Designing & Development</p>
+            </footer>
+        </div>
+    </body>
+</html>
